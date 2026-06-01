@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>b2_sensors</name>
+  <version>0.1.0</version>
+  <description>Sensor bringup package for the Unitree B2 ROS1 project.</description>
+
+  <maintainer email="todo@example.com">B2 Project</maintainer>
+  <license>UNLICENSED</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf</exec_depend>
+
+  <!-- External sensor packages are installed separately on the robot PC. -->
+  <!-- MID360: livox_ros_driver2 -->
+  <!-- Airy: rslidar_sdk -->
+
+  <export>
+  </export>
+</package>
+

@@ -1,0 +1,30 @@
+<launch>
+  <!--
+    MID360 data-link test.
+    This follows the reference project's hardwares launch style, but only starts
+    the MID360 driver and a topic checker. No robot motion, SLAM, or navigation.
+  -->
+
+  <arg name="rviz" default="false" />
+  <arg name="rosbag" default="false" />
+  <arg name="run_check" default="true" />
+  <arg name="point_topic" default="/livox/lidar" />
+  <arg name="imu_topic" default="/livox/imu" />
+  <arg name="timeout_s" default="15.0" />
+  <arg name="hz_window_s" default="5.0" />
+
+  <include file="$(find b2_sensors)/launch/mid360.launch">
+    <arg name="rviz" value="$(arg rviz)" />
+    <arg name="rosbag" value="$(arg rosbag)" />
+  </include>
+
+  <group if="$(arg run_check)">
+    <node pkg="b2_sensors" type="radar_topic_check.py" name="mid360_topic_check" output="screen">
+      <param name="point_topic" value="$(arg point_topic)" />
+      <param name="imu_topic" value="$(arg imu_topic)" />
+      <param name="required_imu" value="false" />
+      <param name="timeout_s" value="$(arg timeout_s)" />
+      <param name="hz_window_s" value="$(arg hz_window_s)" />
+    </node>
+  </group>
+</launch>

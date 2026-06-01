@@ -1,0 +1,32 @@
+<launch>
+  <!--
+    RoboSense Airy bringup placeholder.
+
+    Fill config/airy_config.yaml with the real lidar_type, ports, frame_id, and
+    topic names before using this launch file on the robot computer.
+
+    First-stage goal:
+      1. Start the official rslidar_sdk node.
+      2. Confirm point cloud topic with rostopic.
+      3. Record actual topic name and frame_id in docs/sensor_topics.md.
+  -->
+
+  <arg name="config_path" default="$(find b2_sensors)/config/airy_config.yaml" />
+  <arg name="rviz" default="false" />
+  <arg name="rosbag" default="false" />
+  <arg name="point_topic" default="/b2/sensors/airy/points" />
+
+  <node pkg="rslidar_sdk" name="airy_rslidar_sdk_node" type="rslidar_sdk_node" output="screen">
+    <param name="config_path" value="$(arg config_path)" />
+  </node>
+
+  <group if="$(arg rviz)">
+    <node name="airy_rviz" pkg="rviz" type="rviz" output="screen" />
+  </group>
+
+  <group if="$(arg rosbag)">
+    <node pkg="rosbag" type="record" name="airy_record" output="screen"
+          args="$(arg point_topic) /tf /tf_static" />
+  </group>
+</launch>
+

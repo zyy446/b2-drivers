@@ -1,0 +1,28 @@
+<launch>
+  <!--
+    Radar-only bringup test entry.
+    Keep this narrow: only radar drivers and topic checks.
+  -->
+
+  <arg name="enable_mid360" default="true" />
+  <arg name="enable_airy" default="false" />
+  <arg name="rviz" default="false" />
+  <arg name="rosbag" default="false" />
+  <arg name="run_check" default="true" />
+
+  <group if="$(arg enable_mid360)">
+    <include file="$(find b2_sensors)/launch/hardwares/mid360_hardware_test.launch">
+      <arg name="rviz" value="$(arg rviz)" />
+      <arg name="rosbag" value="$(arg rosbag)" />
+      <arg name="run_check" value="$(arg run_check)" />
+    </include>
+  </group>
+
+  <group if="$(arg enable_airy)">
+    <include file="$(find b2_sensors)/launch/hardwares/airy_hardware_test.launch">
+      <arg name="rviz" value="$(arg rviz)" />
+      <arg name="rosbag" value="$(arg rosbag)" />
+      <arg name="run_check" value="$(arg run_check)" />
+    </include>
+  </group>
+</launch>

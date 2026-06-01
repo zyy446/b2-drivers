@@ -1,0 +1,15 @@
+<launch>
+  <arg name="enable_mid360" default="true" />
+  <arg name="enable_airy" default="false" />
+  <arg name="rviz" default="false" />
+  <arg name="rosbag" default="false" />
+  <arg name="run_check" default="true" />
+
+  <include file="$(find b2_sensors)/launch/hardwares/radar_hardware_bringup_test.launch">
+    <arg name="enable_mid360" value="$(arg enable_mid360)" />
+    <arg name="enable_airy" value="$(arg enable_airy)" />
+    <arg name="rviz" value="$(arg rviz)" />
+    <arg name="rosbag" value="$(arg rosbag)" />
+    <arg name="run_check" value="$(arg run_check)" />
+  </include>
+</launch>

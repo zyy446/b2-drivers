@@ -1,0 +1,47 @@
+<launch>
+  <!--
+    Livox MID360 bringup placeholder.
+
+    Fill config/mid360_config.json with the real industrial PC IP and MID360 IP
+    before using this launch file on the robot computer.
+
+    First-stage goal:
+      1. Start the official livox_ros_driver2 node.
+      2. Confirm point cloud and IMU topics with rostopic.
+      3. Record actual topic names and frame_id in docs/sensor_topics.md.
+  -->
+
+  <arg name="frame_id" default="mid360_link" />
+  <arg name="publish_freq" default="20.0" />
+  <arg name="rviz" default="false" />
+  <arg name="rosbag" default="false" />
+  <arg name="bd_list" default="100000000000000" />
+
+  <param name="xfer_format" value="0" />
+  <param name="multi_topic" value="0" />
+  <param name="data_src" value="0" />
+  <param name="publish_freq" type="double" value="$(arg publish_freq)" />
+  <param name="output_data_type" value="0" />
+  <param name="cmdline_str" type="string" value="$(arg bd_list)" />
+  <param name="cmdline_file_path" type="string" value="livox_test.lvx" />
+  <param name="user_config_path" type="string" value="$(find b2_sensors)/config/mid360_config.json" />
+  <param name="frame_id" type="string" value="$(arg frame_id)" />
+  <param name="enable_lidar_bag" type="bool" value="true" />
+  <param name="enable_imu_bag" type="bool" value="true" />
+
+  <node name="mid360_livox_driver" pkg="livox_ros_driver2"
+        type="livox_ros_driver2_node" required="true"
+        output="screen" args="$(arg bd_list)">
+    <!-- Keep official topic names until the first data-flow test is verified. -->
+  </node>
+
+  <group if="$(arg rviz)">
+    <node name="mid360_rviz" pkg="rviz" type="rviz" output="screen" />
+  </group>
+
+  <group if="$(arg rosbag)">
+    <node pkg="rosbag" type="record" name="mid360_record" output="screen"
+          args="/livox/lidar /livox/imu /tf /tf_static" />
+  </group>
+</launch>
+

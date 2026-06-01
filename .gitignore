@@ -1,0 +1,29 @@
+# Build artifacts
+build/
+devel/
+logs/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ROS
+*.pyc
+__pycache__/
+
+# Third-party driver source (version tracked in b2_ws/src/third_party/README.md)
+b2_ws/src/third_party/livox_ros_driver2/
+b2_ws/src/third_party/rslidar_sdk/
+
+# Large binary files
+*.zip
+*.bag
+*.pcap
+*.docx
+
+# OS files
+.DS_Store
+Thumbs.db
