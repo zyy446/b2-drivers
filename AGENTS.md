@@ -101,3 +101,27 @@
 
 如果后续需要在 Windows 侧运行 Python 脚本，默认使用 conda 环境 `Codex`。不要安装到 base、系统 Python 或项目 `.venv`。如果 `Codex` 环境缺失，先询问用户。
 
+## Windows → Ubuntu 跨设备同步规则
+
+本项目的工程文件（launch、config、rviz、scripts 等）在 Windows 侧编辑，实际运行在 B2 工控机（Ubuntu + ROS1 Noetic）上。由于无法直接推送文件到工控机，**每次修改工程文件后，必须明确告知用户改了什么、改了哪里**，方便用户手动复制过去。
+
+修改文件后必须输出以下信息：
+
+- **修改了哪些文件**（绝对路径或相对于项目根目录的路径）
+- **每个文件的具体改动**（增/删/改了什么内容，不是 diff 全文，而是关键变更描述）
+- **建议用户复制到的目标路径**（如果与源路径不同）
+
+示例格式：
+
+```
+## 本次修改（需同步到工控机）
+
+| 文件 | 改动 |
+|---|---|
+| `b2_ws/src/b2_sensors/config/airy_config.yaml` | `driver` 段删除 `frame_id: airy_link`；`ros` 段新增 `ros_frame_id: airy_link` |
+
+复制命令（在工控机上）：
+# 替换整个文件
+scp ...  # 或手动拷贝
+```
+

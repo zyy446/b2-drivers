@@ -36,7 +36,7 @@
 - 建立项目交接文档入口和持续进度更新规则。
 - 2026-05-29 调整当前推进路线：优先完成 MID360 和 Airy 雷达官方驱动的数据流验证。
 - 2026-05-29 读取 `legged_robot.zip` 参考工程关键代码，形成对齐记录 `docs/reference_legged_robot_alignment.md`。
-- 2026-06-01 **Airy 驱动数据流验证完成**：排查双网卡路由问题（同 MID360），修复后在 RViz 中看到 `/b2/sensors/airy/points` 点云数据。新增 `b2_sensors/rviz/airy.rviz`。
+- 2026-06-01 **Airy 驱动数据流验证完成**：排查双网卡路由问题（同 MID360），修复 frame_id 字段位置（`driver.frame_id` → `ros.ros_frame_id`），`/b2/sensors/airy/points` 话题 10 Hz 稳定，frame_id=`airy_link`。新增 `b2_sensors/rviz/airy.rviz`。
 - 2026-05-29 创建实现工作空间 `b2_ws`，当前仅包含传感器驱动包 `b2_sensors`。
 - 2026-05-29 拉取 MID360 官方驱动 `livox_ros_driver2` 和 RoboSense 官方驱动 `rslidar_sdk` 到 `b2_ws/src/third_party/`。
 - 2026-05-29 创建雷达数据链路测试 launch 和轻量话题检查节点，结构向旧工程 `launch/hardwares/` 对齐。
@@ -60,15 +60,25 @@
 
 验收标准：
 
-- MID360 官方驱动可以启动。
-- MID360 点云话题稳定输出。
-- 如果 MID360 IMU 可用，IMU 话题稳定输出。
-- Airy 官方驱动可以启动。
-- Airy 点云话题稳定输出。
-- 能用 `rostopic list`、`rostopic hz`、`rostopic echo -n 1 <topic>/header` 验证数据。
-- 能用 `b2_sensors` 的测试 launch 自动检查基础话题是否有消息。
-- 能在 RViz 中看到至少一个雷达点云。
-- 记录驱动仓库、commit、启动命令、配置文件、话题名、frame_id、频率和问题。
+- [x] MID360 官方驱动可以启动。
+- [x] MID360 点云话题稳定输出（`/livox/lidar`，20 Hz）。
+- [x] 如果 MID360 IMU 可用，IMU 话题稳定输出（`/livox/imu`，200 Hz）。
+- [x] Airy 官方驱动可以启动。
+- [x] Airy 点云话题稳定输出（`/b2/sensors/airy/points`，10 Hz，frame_id=`airy_link`）。
+- [x] 能用 `rostopic list`、`rostopic hz`、`rostopic echo -n 1 <topic>/header` 验证数据。
+- [x] 能用 `b2_sensors` 的测试 launch 自动检查基础话题是否有消息。
+- [x] 能在 RViz 中看到两个雷达点云。
+- [x] 记录驱动仓库、commit、启动命令、配置文件、话题名、frame_id、频率和问题。
+
+**第一阶段传感器数据链路验证已完成。** 下一步：ZED 深度相机驱动验证，或持久化雷达路由配置。
+
+## 2026-06-02 当前编译状态
+
+- B2 NUC 上 `b2_ws` 全工作空间编译已通过。
+- 已解决初始化和编译阻塞：`b2_ws/src` 缺失、RoboSense `package.xml` 空文件、ZED symlink 重复包、Livox ROS2 分支误选、Livox SDK enum 不匹配。
+- 当前推荐入口脚本：`~/init_b2_ws.sh`。
+- 当前清理脚本：`~/clean_b2_ws.sh`。
+- 下一步进入 ZED 单相机实机话题验证，先跑 `zed_front_up_test.launch`，不要同时启动三台相机。
 
 ## 当前实现工作空间
 
@@ -111,8 +121,7 @@ b2_ws/
 
 ## 当前阻塞
 
-- MID360 和 Airy 的强制路由均为临时配置，工控机重启后失效，需要持久化方案。
-- 尚未记录 Airy 的点云频率和 header 信息。
+- MID360 和 Airy 的强制路由均为临时配置（`ip route replace`），工控机重启后失效，需要持久化方案。
 - 用户提到“三个雷达”，但当前记录只有 MID360 和 Airy 两个雷达；第三个雷达型号待确认。
 
 ## 当前不要做
@@ -124,4 +133,3 @@ b2_ws/
 - 不要先做 SLAM。
 - 不要先做外参精标定。
 - 不要同时启动所有传感器，先一个一个跑通。
-

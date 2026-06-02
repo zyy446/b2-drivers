@@ -1,0 +1,13 @@
+<launch>
+  <arg name="zed_serial_number" default="0"
+       doc="ZED serial number. 0 = auto-detect. Replace with actual serial for multi-camera." />
+
+  <group ns="zed_front_up">
+    <rosparam file="$(find b2_sensors)/config/zed_common.yaml" ns="zed_node"/>
+    <rosparam file="$(find b2_sensors)/config/zed_front_up.yaml" ns="zed_node"/>
+
+    <node pkg="zed_wrapper" type="zed_wrapper_node" name="zed_node" output="screen">
+      <param name="general/serial_number" value="$(arg zed_serial_number)"/>
+    </node>
+  </group>
+</launch>

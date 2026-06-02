@@ -275,3 +275,49 @@ MID360 和 Airy 遇到了完全相同的网络路由问题，修复方式也一�
 ### 六、后续注意事项
 
 同 MID360，这些路由均为临时配置，重启失效。两条路由需要一起持久化到 NetworkManager / netplan / 启动脚本。
+
+---
+
+## [2026-06-01] Airy frame_id 输出为默认值 `rslidar`：配置字段名错误
+
+### 一、问题现象
+
+`rostopic echo -n 1 /b2/sensors/airy/points/header` 输出：
+
+```text
+frame_id: "rslidar"
+```
+
+预期为 `airy_link`。
+
+### 二、根因分析
+
+`airy_config.yaml` 中将 `frame_id` 写在了 `driver` 段：
+
+```yaml
+# 错误写法——driver.frame_id 不被 SDK 读取
+driver:
+  frame_id: airy_link
+```
+
+但 `rslidar_sdk` 实际读取的是 `ros.ros_frame_id` 字段。正确写法：
+
+```yaml
+# 正确写法
+ros:
+  ros_frame_id: airy_link
+```
+
+由于配置放错位置，SDK 未读到自定义 frame_id，回退到了代码默认值 `rslidar`。
+
+### 三、修复方法
+
+`driver` 段删除 `frame_id: airy_link`；`ros` 段新增 `ros_frame_id: airy_link`。
+
+### 四、验证结果
+
+修复后：
+
+```text
+frame_id: "airy_link"
+```

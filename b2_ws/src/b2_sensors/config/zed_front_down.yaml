@@ -1,0 +1,27 @@
+# ZED Front-Down Camera Parameters
+#
+# Mounted on B2 front, lower position (近地面、落脚点地形检测)
+# Overrides zed_common.yaml for this specific camera.
+#
+# REPLACE serial_number and extrinsics with measured values.
+
+general:
+  camera_name: 'zed_front_down'
+  # REPLACE: find with ZED_Explorer or `lsusb -d 2b03:`
+  serial_number: 0
+
+depth:
+  # Front-down camera: shorter range, near-ground detail
+  min_depth: 0.2
+  max_depth: 5.0
+
+pos_tracking:
+  initial_base_pose:
+    position:
+      x: 0.0   # REPLACE: forward offset from base_link
+      y: 0.0   # REPLACE: lateral offset from base_link
+      z: 0.0   # REPLACE: height from ground
+    orientation:
+      roll: 0.0    # REPLACE
+      pitch: 0.0   # REPLACE: downward tilt angle
+      yaw: 0.0     # REPLACE: yaw offset

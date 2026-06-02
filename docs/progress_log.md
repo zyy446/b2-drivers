@@ -197,16 +197,44 @@
 - `docs/progress_log.md`：追加本条目。
 - `PROJECT_STATUS.md`：更新阻塞项和已完成工作。
 
-### 下一步
+### 后续补充
 
-- 在 B2 工控机上通过 `roslaunch b2_sensors airy_test.launch rviz:=true` 或直接 `rviz -d $(rospack find b2_sensors)/rviz/airy.rviz` 加载 RViz 配置。
-- 记录 Airy 的 `rostopic hz` 和 `rostopic echo` header 信息。
-- 后续考虑两个雷达的持久化路由方案。
+- Airy 验证结果已实际确认：`rostopic hz` 10 Hz 稳定，`rostopic echo` header 确认通过。
+- frame_id 初始输出为 `rslidar`（默认值），根因为 `airy_config.yaml` 中 `frame_id` 写在了 `driver` 段而非 SDK 实际读取的 `ros.ros_frame_id` 字段（详见下方 2026-06-01 Airy frame_id 修复）。
 
 ### 风险或阻塞
 
 - 两条雷达路由均为临时配置，工控机重启后需要重新添加。
-- 尚未记录 Airy 的点云频率和 header 信息。
+
+## 2026-06-01 Airy frame_id 修复
+
+### 做了什么
+
+- Airy 点云 header 中 `frame_id` 输出为默认值 `rslidar` 而非配置的 `airy_link`。
+- 排查发现 `airy_config.yaml` 中 `frame_id: airy_link` 放在了 `driver` 段，但 `rslidar_sdk` 实际读取的是 `ros.ros_frame_id` 字段。
+- 修复：`driver` 段删除 `frame_id: airy_link`；`ros` 段新增 `ros_frame_id: airy_link`。
+- 修复后重启 Airy 驱动，`rostopic echo` header 确认 `frame_id: "airy_link"`。
+
+### 得到的结论
+
+- `rslidar_sdk` 的 frame_id 配置路径是 `lidar[0].ros.ros_frame_id`，不是 `lidar[0].driver.frame_id`。
+- Airy 全部验收项通过：话题 `/b2/sensors/airy/points`、frame_id `airy_link`、频率 10 Hz。
+
+### 修改/新增文件
+
+- `b2_ws/src/b2_sensors/config/airy_config.yaml`：修复 frame_id 字段位置。
+- `AGENTS.md`：新增 Windows → Ubuntu 跨设备同步规则。
+- `docs/progress_log.md`：追加本条目。
+- `PROJECT_STATUS.md`：更新第一阶段完成状态。
+
+### 下一步
+
+- 两个雷达均已跑通，第一阶段传感器数据链路验证完成。
+- 下一步可进入 ZED 深度相机驱动验证，或先做两个雷达的持久化路由方案。
+
+### 风险或阻塞
+
+- 两条雷达路由均为临时配置（`ip route replace`），工控机重启后失效。
 
 ## 2026-05-29 创建传感器工作空间
 
@@ -486,3 +514,145 @@ Follow-up: root wrapper launch files and `launch/hardwares/` files must not shar
 - On B2 NUC, verify the exact config used by ROS with `cat $(rospack find b2_sensors)/config/mid360_config.json`.
 - Launch with `run_check:=false`, then check `rostopic list`.
 - In parallel, run `sudo tcpdump -ni enp5s0 host 192.168.123.114` and port-specific checks for `56301` and `56401`.
+
+## 2026-06-02 - init script blocked by empty RoboSense manifest
+
+### What happened
+- On the B2 NUC, `bash init_b2_ws.sh` reached `[5/6] 编译` and then `catkin_make` failed on `/home/legged/b2_ws/src/third_party/rslidar_sdk/package.xml`.
+- Error: `The manifest contains invalid XML: no element found: line 1, column 0`.
+
+### Evidence
+- The local Windows workspace copy of `b2_ws/src/third_party/rslidar_sdk/package.xml` is valid and non-empty.
+- `init_b2_ws.sh` only overwrites Livox `package.xml`; it does not intentionally overwrite RoboSense `package.xml`.
+
+### Current conclusion
+- The B2-side `rslidar_sdk/package.xml` is probably an empty or corrupted file from sync/extract state, not a source design issue.
+
+### What changed
+- Added a RoboSense manifest guard to `init_b2_ws.sh`.
+- If `src/third_party/rslidar_sdk/package.xml` is missing or 0 bytes, the script restores the expected `rslidar_sdk` package manifest before `catkin_make`.
+- Refreshed `b2_ws.zip`.
+
+### Verification
+- Windows-side `bash -n init_b2_ws.sh` could not run because WSL is unavailable.
+- The next verification must be on the B2 NUC by rerunning `bash init_b2_ws.sh`.
+
+### Next step
+- Copy the refreshed `init_b2_ws.sh` or refreshed `b2_ws.zip` to the B2 NUC.
+- Rerun `bash init_b2_ws.sh`.
+- If compile fails again, inspect `stat ~/b2_ws/src/third_party/rslidar_sdk/package.xml` and the next package error.
+
+## 2026-06-02 - init script blocked because `b2_ws/src` is missing
+
+### What happened
+- On the B2 NUC, `bash init_b2_ws.sh` stopped at line-ending repair:
+  `find: '/home/legged/b2_ws/src': No such file or directory`.
+- The home directory contains both `b2_ws/` and `b2_ws.zip`, but the existing `b2_ws/` directory is incomplete because it has no `src/`.
+
+### Current conclusion
+- This is not a catkin or ROS package error yet.
+- The workspace directory on the B2 NUC must be restored from `b2_ws.zip` before initialization can continue.
+
+### What changed
+- Rewrote `init_b2_ws.sh` with ASCII-only output to avoid Windows/Linux encoding issues.
+- Added a workspace-structure guard: if `b2_ws/src` is missing, the script attempts `unzip -oq b2_ws.zip -d <script_dir>` and verifies that `b2_ws/src` exists before continuing.
+- Refreshed `b2_ws.zip`.
+
+### Next step
+- Copy the refreshed `init_b2_ws.sh` to `/home/legged/`, or copy the refreshed `b2_ws.zip` package again.
+- On the B2 NUC, run `bash init_b2_ws.sh`.
+- If using the old script, manually run `unzip -oq ~/b2_ws.zip -d ~` before `bash init_b2_ws.sh`.
+
+## 2026-06-02 - ZED duplicate package names caused by symlinks
+
+### What happened
+- On the B2 NUC, `catkin_make` failed after ZED symlink creation.
+- Error pattern:
+  - `Multiple packages found with the same name "zed_interfaces"`
+  - `Multiple packages found with the same name "zed_nodelets"`
+  - `Multiple packages found with the same name "zed_ros"`
+  - `Multiple packages found with the same name "zed_wrapper"`
+
+### Current conclusion
+- `catkin_make` recursively discovers the original ZED packages inside `src/third_party/zed-ros-wrapper/`.
+- The init script also created symlinks at `src/zed_wrapper`, `src/zed_nodelets`, `src/zed_ros`, and `src/zed_interfaces`.
+- This creates two package paths for each ZED package, so catkin rejects the workspace.
+
+### What changed
+- Updated `init_b2_ws.sh` step 4 to clean stale ZED symlinks instead of creating them.
+- Updated `b2_ws/src/third_party/README.md` to state that ZED packages should remain under `third_party/zed-ros-wrapper` directly.
+- Refreshed `b2_ws.zip`.
+
+### Next step
+- Sync the refreshed `init_b2_ws.sh` to the B2 NUC before rerunning.
+- Or manually remove stale symlinks once and make sure the old script does not recreate them:
+  `rm -f ~/b2_ws/src/zed_wrapper ~/b2_ws/src/zed_nodelets ~/b2_ws/src/zed_ros ~/b2_ws/src/zed_interfaces ~/b2_ws/src/zed-ros-interfaces`.
+
+## 2026-06-02 - Livox compiled through ROS2 branch without `ROS_EDITION`
+
+### What happened
+- After ZED duplicate package names were fixed, `catkin_make` traversed 7 packages including `livox_ros_driver2`.
+- CMake failed in `third_party/livox_ros_driver2/CMakeLists.txt` while looking for `ament_cmake_auto`.
+
+### Evidence
+- Livox `CMakeLists.txt` uses `if(ROS_EDITION STREQUAL "ROS1")`; otherwise it enters the ROS2 branch and calls `find_package(ament_cmake_auto REQUIRED)`.
+- Livox official `build.sh ROS1` runs `catkin_make -DROS_EDITION=ROS1`.
+- The init script was running `catkin_make -DCMAKE_BUILD_TYPE=Release` without `-DROS_EDITION=ROS1`.
+
+### Current conclusion
+- The failure is caused by missing Livox CMake option, not by missing ROS2 packages.
+
+### What changed
+- Updated `init_b2_ws.sh` to run `catkin_make -DCMAKE_BUILD_TYPE=Release -DROS_EDITION=ROS1`.
+- Updated `b2_ws/src/third_party/README.md` build examples to include `-DROS_EDITION=ROS1`.
+- Refreshed `b2_ws.zip`.
+
+### Next step
+- Sync the refreshed `init_b2_ws.sh` to the B2 NUC.
+- From `~/b2_ws`, rerun `catkin_make -DCMAKE_BUILD_TYPE=Release -DROS_EDITION=ROS1`, or rerun `bash ~/init_b2_ws.sh` after syncing.
+
+## 2026-06-02 - Livox SDK enum mismatch for `kLivoxLidarTypeMid360s`
+
+### What happened
+- After forcing `ROS_EDITION=ROS1`, Livox ROS1 message generation succeeded, but C++ compile failed in `src/comm/pub_handler.cpp`.
+- Error: `kLivoxLidarTypeMid360s is not a member of LivoxLidarDeviceType`.
+
+### Current conclusion
+- The checked-out `livox_ros_driver2` source references a newer or different SDK enum member, but the SDK headers available on the B2 NUC do not define `kLivoxLidarTypeMid360s`.
+- The current hardware is MID360, not MID360s, so this compatibility branch is not required for the present robot.
+
+### What changed
+- Updated `b2_ws/src/third_party/livox_ros_driver2/src/comm/pub_handler.cpp` to only check `LivoxLidarDeviceType::kLivoxLidarTypeMid360`.
+- Refreshed `b2_ws.zip`.
+
+### Next step
+- Sync the patched `pub_handler.cpp` or refreshed `b2_ws.zip` to the B2 NUC.
+- Rerun `catkin_make -DCMAKE_BUILD_TYPE=Release -DROS_EDITION=ROS1`.
+
+## 2026-06-02 - Full sensor workspace compile passed on B2 NUC
+
+### What happened
+- User reported that the B2 NUC workspace compile now succeeds after applying the Livox SDK enum compatibility patch.
+- The prior blocking issues are resolved:
+  - incomplete `b2_ws/src` workspace state,
+  - empty/corrupt `rslidar_sdk/package.xml`,
+  - duplicate ZED package names from symlinks,
+  - missing `-DROS_EDITION=ROS1`,
+  - Livox `kLivoxLidarTypeMid360s` enum mismatch.
+
+### Current conclusion
+- The current `b2_ws` version is a usable ROS1 Noetic sensor-driver workspace for the verified radar drivers and prepared ZED wrapper integration.
+- Third-party source directories and `b2_ws.zip` remain ignored by git; third-party patch details are tracked in this progress log and `b2_ws/src/third_party/README.md`.
+
+### What changed
+- `init_b2_ws.sh` is the current B2-side initialization entrypoint.
+- `clean_b2_ws.sh` provides an ASCII-only cleanup helper for build/devel and stale ZED symlinks.
+- Refreshed `b2_ws.zip` for manual transfer to the B2 NUC.
+
+### Next step
+- Source the compiled workspace on the B2 NUC:
+  `source ~/b2_ws/devel/setup.bash`.
+- Re-run radar smoke checks if needed:
+  `roslaunch b2_sensors mid360_test.launch` and `roslaunch b2_sensors airy_test.launch`.
+- Start ZED validation with one camera first, preferably front-up:
+  `roslaunch b2_sensors zed_front_up_test.launch`.

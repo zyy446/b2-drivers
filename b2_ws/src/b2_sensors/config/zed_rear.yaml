@@ -1,0 +1,27 @@
+# ZED Rear Camera Parameters
+#
+# Mounted on B2 rear position (后方避障/倒退)
+# Overrides zed_common.yaml for this specific camera.
+#
+# REPLACE serial_number and extrinsics with measured values.
+
+general:
+  camera_name: 'zed_rear'
+  # REPLACE: find with ZED_Explorer or `lsusb -d 2b03:`
+  serial_number: 0
+
+depth:
+  # Rear camera: medium range
+  min_depth: 0.3
+  max_depth: 15.0
+
+pos_tracking:
+  initial_base_pose:
+    position:
+      x: 0.0   # REPLACE: rearward offset from base_link (negative)
+      y: 0.0   # REPLACE: lateral offset from base_link
+      z: 0.0   # REPLACE: height from ground
+    orientation:
+      roll: 0.0    # REPLACE
+      pitch: 0.0   # REPLACE: camera tilt angle
+      yaw: 0.0     # REPLACE: yaw offset (likely ~3.14 for rear-facing)

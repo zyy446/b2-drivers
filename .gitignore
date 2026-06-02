@@ -17,6 +17,7 @@ __pycache__/
 # Third-party driver source (version tracked in b2_ws/src/third_party/README.md)
 b2_ws/src/third_party/livox_ros_driver2/
 b2_ws/src/third_party/rslidar_sdk/
+b2_ws/src/third_party/zed-ros-wrapper/
 
 # Large binary files
 *.zip

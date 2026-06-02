@@ -1,0 +1,48 @@
+# ZED 2i Common Parameters
+#
+# Loaded by all ZED launch files in b2_sensors.
+# Camera-specific overrides go in per-camera config files (zed_front_up.yaml, etc.)
+#
+# IMPORTANT: pos_tracking is disabled to avoid TF conflicts with robot.
+# Enable only after B2 body driver and base_link TF are established.
+
+general:
+  camera_model: 'zed2i'
+  camera_flip: false
+  # Resolution: 0=HD2K, 1=HD1080, 2=HD720, 3=VGA
+  resolution: 2
+  grab_resolution: 2
+  # Frame rate: 15, 30, 60, 100
+  frame_rate: 15
+  gpu_id: 0
+  # Serial number: 0 = auto-detect first connected camera
+  # Override in per-camera config with actual serial
+  serial_number: 0
+
+depth:
+  # Depth mode: 0=NONE, 1=PERFORMANCE, 2=QUALITY, 3=ULTRA, 4=NEURAL
+  depth_mode: 1
+  depth_stabilization: 1
+  openni_depth_mode: false
+  min_depth: 0.3
+  max_depth: 20.0
+  point_cloud_freq: 15.0
+
+pos_tracking:
+  # DISABLED for safety: no odom/TF from ZED during sensor validation phase
+  pos_tracking_enabled: false
+  publish_tf: false
+  publish_map_tf: false
+  initial_base_pose:
+    position:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    orientation:
+      roll: 0.0
+      pitch: 0.0
+      yaw: 0.0
+
+sensors:
+  sensors_image_sync: false
+  publish_imu_topic: true

@@ -1,0 +1,21 @@
+<launch>
+  <arg name="rviz" default="false"/>
+  <arg name="run_check" default="true"/>
+  <arg name="point_topic" default="/zed_front_down/zed_node/point_cloud/cloud_registered"/>
+  <arg name="depth_topic" default="/zed_front_down/zed_node/depth/depth_registered"/>
+  <arg name="image_topic" default="/zed_front_down/zed_node/left/image_rect_color"/>
+  <arg name="timeout_s" default="30.0"/>
+  <arg name="hz_window_s" default="5.0"/>
+
+  <include file="$(find b2_sensors)/launch/zed_front_down.launch"/>
+
+  <group if="$(arg run_check)">
+    <node pkg="b2_sensors" type="zed_topic_check.py" name="zed_topic_check" output="screen">
+      <param name="point_topic" value="$(arg point_topic)"/>
+      <param name="depth_topic" value="$(arg depth_topic)"/>
+      <param name="image_topic" value="$(arg image_topic)"/>
+      <param name="timeout_s" value="$(arg timeout_s)"/>
+      <param name="hz_window_s" value="$(arg hz_window_s)"/>
+    </node>
+  </group>
+</launch>

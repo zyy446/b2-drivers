@@ -10,7 +10,6 @@ lidar:
   - driver:
       # rslidar_sdk supports RS-LiDAR-AIRY as RSAIRY.
       lidar_type: RSAIRY
-      frame_id: airy_link
       msop_port: 6699
       difop_port: 7788
       imu_port: 0
@@ -26,6 +25,7 @@ lidar:
       pitch: 0
       yaw: 0
     ros:
+      ros_frame_id: airy_link
       ros_recv_packet_topic: /b2/sensors/airy/packets
       ros_send_packet_topic: /b2/sensors/airy/packets
       ros_send_point_cloud_topic: /b2/sensors/airy/points

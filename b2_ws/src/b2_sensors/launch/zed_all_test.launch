@@ -1,0 +1,11 @@
+<launch>
+  <arg name="serial_front_up" default="0"/>
+  <arg name="serial_front_down" default="0"/>
+  <arg name="serial_rear" default="0"/>
+
+  <include file="$(find b2_sensors)/launch/zed_all.launch">
+    <arg name="serial_front_up" value="$(arg serial_front_up)"/>
+    <arg name="serial_front_down" value="$(arg serial_front_down)"/>
+    <arg name="serial_rear" value="$(arg serial_rear)"/>
+  </include>
+</launch>

@@ -16,5 +16,6 @@ install(DIRECTORY launch config docs scripts rviz
 
 catkin_install_python(PROGRAMS
   scripts/radar_topic_check.py
+  scripts/zed_topic_check.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
