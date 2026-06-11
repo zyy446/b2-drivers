@@ -5,13 +5,19 @@ import rospy
 import rostopic
 
 
+def published_topic_names():
+    published = rostopic.get_topic_list()
+    if isinstance(published, tuple):
+        published = published[0]
+    return {topic[0] for topic in published}
+
+
 def wait_and_check(point_topic, depth_topic, image_topic, timeout_s, hz_window_s):
     start = time.time()
     topics_found = {"point": False, "depth": False, "image": False}
 
     while time.time() - start < timeout_s:
-        published = rostopic.get_topic_list()
-        names = {t[0] for t in published}
+        names = published_topic_names()
 
         if point_topic in names and not topics_found["point"]:
             rospy.loginfo("Point cloud topic found: %s", point_topic)
@@ -42,10 +48,11 @@ def wait_and_check(point_topic, depth_topic, image_topic, timeout_s, hz_window_s
         time.sleep(hz_window_s + 2.0)
         sub.unregister()
 
-        rate, _, _, _, _ = hz.get_hz()
-        if rate is None:
+        result = hz.get_hz()
+        if result is None:
             rospy.logerr("No messages received on %s", point_topic)
             sys.exit(1)
+        rate, _, _, _, _ = result
         rospy.loginfo("Point cloud rate: %.3f Hz", rate)
     except Exception as e:
         rospy.logwarn("Frequency check failed: %s", e)

@@ -1,5 +1,5 @@
 <launch>
-  <arg name="zed_serial_number" default="0"
+  <arg name="zed_serial_number" default="32046726"
        doc="ZED serial number. 0 = auto-detect. Replace with actual serial for multi-camera." />
 
   <group ns="zed_rear">

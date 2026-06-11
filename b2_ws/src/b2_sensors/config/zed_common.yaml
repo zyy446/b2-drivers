@@ -8,41 +8,43 @@
 
 general:
   camera_model: 'zed2i'
-  camera_flip: false
-  # Resolution: 0=HD2K, 1=HD1080, 2=HD720, 3=VGA
-  resolution: 2
-  grab_resolution: 2
-  # Frame rate: 15, 30, 60, 100
-  frame_rate: 15
+  camera_flip: 'AUTO'
+  grab_resolution: 'HD720'
+  grab_frame_rate: 30
+  pub_resolution: 'CUSTOM'
+  pub_downscale_factor: 1.0
+  pub_frame_rate: 15.0
   gpu_id: 0
   # Serial number: 0 = auto-detect first connected camera
   # Override in per-camera config with actual serial
   serial_number: 0
 
+# Dynamic parameter, read at the zed_node namespace root.
+point_cloud_freq: 10.0
+
 depth:
-  # Depth mode: 0=NONE, 1=PERFORMANCE, 2=QUALITY, 3=ULTRA, 4=NEURAL
-  depth_mode: 1
-  depth_stabilization: 1
+  depth_mode: 'PERFORMANCE'
+  # Keep disabled during driver validation to avoid implicit positional tracking
+  # and robot_state_publisher/static TF dependency.
+  depth_stabilization: 0
   openni_depth_mode: false
   min_depth: 0.3
   max_depth: 20.0
-  point_cloud_freq: 15.0
 
 pos_tracking:
   # DISABLED for safety: no odom/TF from ZED during sensor validation phase
   pos_tracking_enabled: false
+  pos_tracking_mode: 'GEN_2'
+  set_gravity_as_origin: false
+  imu_fusion: true
   publish_tf: false
   publish_map_tf: false
-  initial_base_pose:
-    position:
-      x: 0.0
-      y: 0.0
-      z: 0.0
-    orientation:
-      roll: 0.0
-      pitch: 0.0
-      yaw: 0.0
+  area_memory: false
+  save_area_memory_db_on_exit: false
+  path_pub_rate: 0.0
+  initial_base_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
 sensors:
-  sensors_image_sync: false
+  sensors_timestamp_sync: false
   publish_imu_topic: true
+  publish_imu_tf: false

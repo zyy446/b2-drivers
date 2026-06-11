@@ -1,7 +1,9 @@
 <launch>
+  <!-- Front serials are still unknown. Keep 0 only for the current low-bandwidth
+       smoke test, then replace them with real serial numbers as soon as possible. -->
   <arg name="serial_front_up" default="0"   doc="Serial number of front-up ZED 2i."/>
   <arg name="serial_front_down" default="0" doc="Serial number of front-down ZED 2i."/>
-  <arg name="serial_rear" default="0"       doc="Serial number of rear ZED 2i."/>
+  <arg name="serial_rear" default="32046726" doc="Serial number of rear ZED 2i."/>
 
   <include file="$(find b2_sensors)/launch/zed_front_up.launch">
     <arg name="zed_serial_number" value="$(arg serial_front_up)"/>

@@ -74,10 +74,11 @@
 
 每次有实质推进后，必须更新至少一个进度文件：
 
-- `PROJECT_STATUS.md`：更新当前阶段、已完成、阻塞、下一步。
-- `docs/progress_log.md`：追加一条带日期的进度日志。
-- `PROJECT_OVERVIEW.md`：仅当项目事实、架构判断、参考结论发生变化时更新。
-- `docs/superpowers/plans/2026-05-18-b2-ros1-driver-plan.md`：仅当实施计划本身需要调整时更新。
+- `docs/project/PROJECT_STATUS.md`：更新当前阶段、已完成、阻塞、下一步。
+- `docs/project/progress_log.md`：追加一条带日期的进度日志。
+- `docs/project/PROJECT_OVERVIEW.md`：仅当项目事实、架构判断、参考结论发生变化时更新。
+- `docs/superpowers/plans/2026-06-03-b2-ws-engineering-roadmap.md`：仅当当前路线图本身需要调整时更新。
+- `docs/superpowers/plans/2026-05-18-b2-ros1-driver-plan.md`：早期历史计划，通常不再改，除非明确需要修正历史说明。
 
 每条进度日志应包含：
 
@@ -92,10 +93,14 @@
 
 - `README.md`：新会话入口。
 - `AGENTS.md`：项目规则和协作约束。
-- `PROJECT_STATUS.md`：当前状态快照。
-- `PROJECT_OVERVIEW.md`：项目背景、架构方向、参考工程结论。
-- `docs/progress_log.md`：持续推进日志。
-- `docs/superpowers/plans/2026-05-18-b2-ros1-driver-plan.md`：完整实施计划。
+- `docs/project/PROJECT_STATUS.md`：当前状态快照。
+- `docs/project/PROJECT_OVERVIEW.md`：项目背景、架构方向、参考工程结论。
+- `docs/project/progress_log.md`：持续推进日志。
+- `docs/project/network_inventory.md`：网络、网卡、设备 IP 记录。
+- `docs/project/troubleshooting.md`：故障排查记录。
+- `docs/project/reference_legged_robot_alignment.md`：`legged_robot.zip` 参考工程对齐记录。
+- `docs/superpowers/plans/2026-06-03-b2-ws-engineering-roadmap.md`：当前工程化路线图。
+- `docs/superpowers/plans/2026-05-18-b2-ros1-driver-plan.md`：早期完整实施计划，保留作历史基线。
 
 ## Python 环境
 
@@ -124,4 +129,3 @@
 # 替换整个文件
 scp ...  # 或手动拷贝
 ```
-

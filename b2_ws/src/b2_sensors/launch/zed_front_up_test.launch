@@ -1,4 +1,5 @@
 <launch>
+  <arg name="zed_serial_number" default="0" doc="ZED serial number. Pass through to zed_front_up.launch."/>
   <arg name="rviz" default="false"/>
   <arg name="run_check" default="true"/>
   <arg name="point_topic" default="/zed_front_up/zed_node/point_cloud/cloud_registered"/>
@@ -8,6 +9,7 @@
   <arg name="hz_window_s" default="5.0"/>
 
   <include file="$(find b2_sensors)/launch/hardwares/zed_front_up_hardware_test.launch">
+    <arg name="zed_serial_number" value="$(arg zed_serial_number)"/>
     <arg name="rviz" value="$(arg rviz)"/>
     <arg name="run_check" value="$(arg run_check)"/>
     <arg name="point_topic" value="$(arg point_topic)"/>

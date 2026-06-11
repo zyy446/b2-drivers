@@ -1,4 +1,5 @@
 <launch>
+  <arg name="zed_serial_number" default="0" doc="ZED serial number. Pass through to zed_front_up.launch."/>
   <arg name="rviz" default="false"/>
   <arg name="run_check" default="true"/>
   <arg name="point_topic" default="/zed_front_up/zed_node/point_cloud/cloud_registered"/>
@@ -7,7 +8,9 @@
   <arg name="timeout_s" default="30.0"/>
   <arg name="hz_window_s" default="5.0"/>
 
-  <include file="$(find b2_sensors)/launch/zed_front_up.launch"/>
+  <include file="$(find b2_sensors)/launch/zed_front_up.launch">
+    <arg name="zed_serial_number" value="$(arg zed_serial_number)"/>
+  </include>
 
   <group if="$(arg run_check)">
     <node pkg="b2_sensors" type="zed_topic_check.py" name="zed_topic_check" output="screen">

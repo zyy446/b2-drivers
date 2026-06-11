@@ -1,0 +1,1249 @@
+<?xml version="1.0" encoding="UTF-8"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="1" name=""/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr>
+        <a:xfrm>
+          <a:off x="0" y="0"/>
+          <a:ext cx="0" cy="0"/>
+          <a:chOff x="0" y="0"/>
+          <a:chExt cx="0" cy="0"/>
+        </a:xfrm>
+      </p:grpSpPr>
+      <p:pic>
+        <p:nvPicPr>
+          <p:cNvPr id="4" name="图片 3"/>
+          <p:cNvPicPr>
+            <a:picLocks noChangeAspect="1"/>
+          </p:cNvPicPr>
+          <p:nvPr/>
+        </p:nvPicPr>
+        <p:blipFill rotWithShape="1">
+          <a:blip r:embed="rId3" cstate="print">
+            <a:extLst>
+              <a:ext uri="{28A0092B-C50C-407E-A947-70E740481C1C}">
+                <a14:useLocalDpi xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" val="0"/>
+              </a:ext>
+            </a:extLst>
+          </a:blip>
+          <a:srcRect l="16716" r="16814" b="7602"/>
+          <a:stretch/>
+        </p:blipFill>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="6768587" y="1416376"/>
+            <a:ext cx="4534054" cy="4505495"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+        </p:spPr>
+      </p:pic>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="16" name="任意多边形: 形状 70">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{3CBEAD50-357B-4888-89E7-31F51184C89D}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="8639428" y="967415"/>
+            <a:ext cx="2883927" cy="987973"/>
+          </a:xfrm>
+          <a:custGeom>
+            <a:avLst/>
+            <a:gdLst>
+              <a:gd name="connsiteX0" fmla="*/ 87352 w 2883927"/>
+              <a:gd name="connsiteY0" fmla="*/ 758835 h 987973"/>
+              <a:gd name="connsiteX1" fmla="*/ 27309 w 2883927"/>
+              <a:gd name="connsiteY1" fmla="*/ 869043 h 987973"/>
+              <a:gd name="connsiteX2" fmla="*/ 225278 w 2883927"/>
+              <a:gd name="connsiteY2" fmla="*/ 908874 h 987973"/>
+              <a:gd name="connsiteX3" fmla="*/ 0 w 2883927"/>
+              <a:gd name="connsiteY3" fmla="*/ 0 h 987973"/>
+              <a:gd name="connsiteX4" fmla="*/ 2883927 w 2883927"/>
+              <a:gd name="connsiteY4" fmla="*/ 0 h 987973"/>
+              <a:gd name="connsiteX5" fmla="*/ 2883927 w 2883927"/>
+              <a:gd name="connsiteY5" fmla="*/ 987973 h 987973"/>
+              <a:gd name="connsiteX6" fmla="*/ 367180 w 2883927"/>
+              <a:gd name="connsiteY6" fmla="*/ 987973 h 987973"/>
+              <a:gd name="connsiteX7" fmla="*/ 377728 w 2883927"/>
+              <a:gd name="connsiteY7" fmla="*/ 935599 h 987973"/>
+              <a:gd name="connsiteX8" fmla="*/ 274668 w 2883927"/>
+              <a:gd name="connsiteY8" fmla="*/ 987973 h 987973"/>
+              <a:gd name="connsiteX9" fmla="*/ 0 w 2883927"/>
+              <a:gd name="connsiteY9" fmla="*/ 987973 h 987973"/>
+              <a:gd name="connsiteX10" fmla="*/ 0 w 2883927"/>
+              <a:gd name="connsiteY10" fmla="*/ 626540 h 987973"/>
+              <a:gd name="connsiteX11" fmla="*/ 102928 w 2883927"/>
+              <a:gd name="connsiteY11" fmla="*/ 665208 h 987973"/>
+              <a:gd name="connsiteX12" fmla="*/ 71416 w 2883927"/>
+              <a:gd name="connsiteY12" fmla="*/ 477369 h 987973"/>
+              <a:gd name="connsiteX13" fmla="*/ 0 w 2883927"/>
+              <a:gd name="connsiteY13" fmla="*/ 535813 h 987973"/>
+            </a:gdLst>
+            <a:ahLst/>
+            <a:cxnLst>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX0" y="connsiteY0"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX1" y="connsiteY1"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX2" y="connsiteY2"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX3" y="connsiteY3"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX4" y="connsiteY4"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX5" y="connsiteY5"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX6" y="connsiteY6"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX7" y="connsiteY7"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX8" y="connsiteY8"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX9" y="connsiteY9"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX10" y="connsiteY10"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX11" y="connsiteY11"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX12" y="connsiteY12"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="connsiteX13" y="connsiteY13"/>
+              </a:cxn>
+            </a:cxnLst>
+            <a:rect l="l" t="t" r="r" b="b"/>
+            <a:pathLst>
+              <a:path w="2883927" h="987973">
+                <a:moveTo>
+                  <a:pt x="87352" y="758835"/>
+                </a:moveTo>
+                <a:lnTo>
+                  <a:pt x="27309" y="869043"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="225278" y="908874"/>
+                </a:lnTo>
+                <a:close/>
+                <a:moveTo>
+                  <a:pt x="0" y="0"/>
+                </a:moveTo>
+                <a:lnTo>
+                  <a:pt x="2883927" y="0"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="2883927" y="987973"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="367180" y="987973"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="377728" y="935599"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="274668" y="987973"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="0" y="987973"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="0" y="626540"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="102928" y="665208"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="71416" y="477369"/>
+                </a:lnTo>
+                <a:lnTo>
+                  <a:pt x="0" y="535813"/>
+                </a:lnTo>
+                <a:close/>
+              </a:path>
+            </a:pathLst>
+          </a:custGeom>
+          <a:gradFill>
+            <a:gsLst>
+              <a:gs pos="0">
+                <a:srgbClr val="59B4D7"/>
+              </a:gs>
+              <a:gs pos="100000">
+                <a:srgbClr val="89CE56"/>
+              </a:gs>
+            </a:gsLst>
+            <a:lin ang="0" scaled="0"/>
+          </a:gradFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+          <a:effectLst>
+            <a:outerShdw blurRad="165100" dist="114300" dir="2700000" algn="tl" rotWithShape="0">
+              <a:schemeClr val="tx1">
+                <a:alpha val="31000"/>
+              </a:schemeClr>
+            </a:outerShdw>
+          </a:effectLst>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="2">
+            <a:schemeClr val="accent1">
+              <a:shade val="50000"/>
+            </a:schemeClr>
+          </a:lnRef>
+          <a:fillRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="0">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:endParaRPr lang="zh-CN" altLang="en-US">
+              <a:solidFill>
+                <a:schemeClr val="bg1">
+                  <a:lumMod val="50000"/>
+                </a:schemeClr>
+              </a:solidFill>
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:grpSp>
+        <p:nvGrpSpPr>
+          <p:cNvPr id="21" name="组合 20">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{E7AE89BA-664E-45DA-BE33-7FE2E7F7F1E5}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvGrpSpPr/>
+          <p:nvPr/>
+        </p:nvGrpSpPr>
+        <p:grpSpPr>
+          <a:xfrm>
+            <a:off x="1529998" y="1530276"/>
+            <a:ext cx="3879563" cy="461665"/>
+            <a:chOff x="9811523" y="1521362"/>
+            <a:chExt cx="3879563" cy="461665"/>
+          </a:xfrm>
+        </p:grpSpPr>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="28" name="文本框 27">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{783C1AFD-8D67-41E7-9E6A-141EB0CFB885}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="9811523" y="1521362"/>
+              <a:ext cx="1399422" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:solidFill>
+                    <a:srgbClr val="1E437A"/>
+                  </a:solidFill>
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>PART</a:t>
+              </a:r>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t xml:space="preserve"> 01</a:t>
+              </a:r>
+              <a:endParaRPr lang="zh-CN" altLang="en-US" sz="2400" dirty="0">
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:endParaRPr>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="29" name="文本框 28">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{2863AAA7-1A46-4D5D-894B-445547272BA5}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="11172448" y="1521362"/>
+              <a:ext cx="2518638" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="zh-CN" altLang="en-US" sz="2400" spc="200" dirty="0" smtClean="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>项目与进度总览</a:t>
+              </a:r>
+              <a:endParaRPr lang="zh-CN" altLang="en-US" sz="2400" spc="200" dirty="0">
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:endParaRPr>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+      </p:grpSp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="30" name="文本框 29">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{F80991EB-1A57-4744-8D36-5B2A36B720E6}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="1529998" y="1951768"/>
+            <a:ext cx="3083280" cy="369332"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="none" rtlCol="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="en-US" altLang="zh-CN" dirty="0">
+                <a:solidFill>
+                  <a:schemeClr val="bg1">
+                    <a:lumMod val="65000"/>
+                  </a:schemeClr>
+                </a:solidFill>
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:rPr>
+              <a:t>Goals &amp; Progress</a:t>
+            </a:r>
+            <a:endParaRPr lang="zh-CN" altLang="en-US" dirty="0">
+              <a:solidFill>
+                <a:schemeClr val="bg1">
+                  <a:lumMod val="65000"/>
+                </a:schemeClr>
+              </a:solidFill>
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:grpSp>
+        <p:nvGrpSpPr>
+          <p:cNvPr id="31" name="组合 30">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{CDB4C628-D6A6-4636-A72B-35F7AB287A13}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvGrpSpPr/>
+          <p:nvPr/>
+        </p:nvGrpSpPr>
+        <p:grpSpPr>
+          <a:xfrm>
+            <a:off x="1529998" y="2730533"/>
+            <a:ext cx="3879563" cy="461665"/>
+            <a:chOff x="7265378" y="2802301"/>
+            <a:chExt cx="3879563" cy="461665"/>
+          </a:xfrm>
+        </p:grpSpPr>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="32" name="文本框 31">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{4CB0A5DF-5336-44F6-B8FA-EC79E1E42DCB}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="7265378" y="2802301"/>
+              <a:ext cx="1399422" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:solidFill>
+                    <a:srgbClr val="1E437A"/>
+                  </a:solidFill>
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>PART</a:t>
+              </a:r>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t xml:space="preserve"> 02</a:t>
+              </a:r>
+              <a:endParaRPr lang="zh-CN" altLang="en-US" sz="2400" dirty="0">
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:endParaRPr>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="33" name="文本框 32">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{531E07B6-A51A-4379-ABA4-B87F781CF98F}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="8626303" y="2802301"/>
+              <a:ext cx="2518638" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="zh-CN" altLang="en-US" sz="2400" spc="200" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>雷达数据链路</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+      </p:grpSp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="34" name="文本框 33">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{39F0F5B4-0DD3-4EA7-8BC1-88D416C27185}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="1529998" y="3152025"/>
+            <a:ext cx="3083280" cy="369332"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="none" rtlCol="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="en-US" altLang="zh-CN" dirty="0">
+                <a:solidFill>
+                  <a:schemeClr val="bg1">
+                    <a:lumMod val="65000"/>
+                  </a:schemeClr>
+                </a:solidFill>
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:rPr>
+              <a:t>Dual-LiDAR Pipeline</a:t>
+            </a:r>
+            <a:endParaRPr lang="zh-CN" altLang="en-US" dirty="0">
+              <a:solidFill>
+                <a:schemeClr val="bg1">
+                  <a:lumMod val="65000"/>
+                </a:schemeClr>
+              </a:solidFill>
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:grpSp>
+        <p:nvGrpSpPr>
+          <p:cNvPr id="35" name="组合 34">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{03CA1856-0A82-4B75-B2B2-65DE6E9578BA}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvGrpSpPr/>
+          <p:nvPr/>
+        </p:nvGrpSpPr>
+        <p:grpSpPr>
+          <a:xfrm>
+            <a:off x="1529998" y="3930790"/>
+            <a:ext cx="3879563" cy="461665"/>
+            <a:chOff x="7265378" y="4083240"/>
+            <a:chExt cx="3879563" cy="461665"/>
+          </a:xfrm>
+        </p:grpSpPr>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="36" name="文本框 35">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{AF17FD22-55EA-4B6F-B695-0696B023A924}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="7265378" y="4083240"/>
+              <a:ext cx="1399422" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:solidFill>
+                    <a:srgbClr val="1E437A"/>
+                  </a:solidFill>
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>PART</a:t>
+              </a:r>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t xml:space="preserve"> 03</a:t>
+              </a:r>
+              <a:endParaRPr lang="zh-CN" altLang="en-US" sz="2400" dirty="0">
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:endParaRPr>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="37" name="文本框 36">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{3B2613F0-04DA-43B8-9551-728B471FA177}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="8626303" y="4083240"/>
+              <a:ext cx="2518638" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="zh-CN" altLang="en-US" sz="2400" spc="200" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>ZED 与关键问题</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+      </p:grpSp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="38" name="文本框 37">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{07B10266-2AAC-427E-ADD6-B92B46638EDD}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="1529998" y="4352282"/>
+            <a:ext cx="3083280" cy="369332"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="none" rtlCol="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="en-US" altLang="zh-CN" dirty="0">
+                <a:solidFill>
+                  <a:schemeClr val="bg1">
+                    <a:lumMod val="65000"/>
+                  </a:schemeClr>
+                </a:solidFill>
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:rPr>
+              <a:t>ZED Cameras &amp; Blockers</a:t>
+            </a:r>
+            <a:endParaRPr lang="zh-CN" altLang="en-US" dirty="0">
+              <a:solidFill>
+                <a:schemeClr val="bg1">
+                  <a:lumMod val="65000"/>
+                </a:schemeClr>
+              </a:solidFill>
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:grpSp>
+        <p:nvGrpSpPr>
+          <p:cNvPr id="39" name="组合 38">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{D4130F57-7F6E-4486-AB8C-97865B0BC57F}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvGrpSpPr/>
+          <p:nvPr/>
+        </p:nvGrpSpPr>
+        <p:grpSpPr>
+          <a:xfrm>
+            <a:off x="1529998" y="5131047"/>
+            <a:ext cx="3879563" cy="461665"/>
+            <a:chOff x="7265378" y="5364179"/>
+            <a:chExt cx="3879563" cy="461665"/>
+          </a:xfrm>
+        </p:grpSpPr>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="40" name="文本框 39">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{DCDB9EEF-C241-4D1B-8310-9B1D07A951F7}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="7265378" y="5364179"/>
+              <a:ext cx="1399422" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:solidFill>
+                    <a:srgbClr val="1E437A"/>
+                  </a:solidFill>
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>PART</a:t>
+              </a:r>
+              <a:r>
+                <a:rPr lang="en-US" altLang="zh-CN" sz="2400" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t xml:space="preserve"> 04</a:t>
+              </a:r>
+              <a:endParaRPr lang="zh-CN" altLang="en-US" sz="2400" dirty="0">
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:endParaRPr>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+        <p:sp>
+          <p:nvSpPr>
+            <p:cNvPr id="41" name="文本框 40">
+              <a:extLst>
+                <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                  <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{51A6A60D-4477-4841-BC81-FB7C2C4EA3D9}"/>
+                </a:ext>
+              </a:extLst>
+            </p:cNvPr>
+            <p:cNvSpPr txBox="1"/>
+            <p:nvPr/>
+          </p:nvSpPr>
+          <p:spPr>
+            <a:xfrm>
+              <a:off x="8626303" y="5364179"/>
+              <a:ext cx="2518638" cy="461665"/>
+            </a:xfrm>
+            <a:prstGeom prst="rect">
+              <a:avLst/>
+            </a:prstGeom>
+            <a:noFill/>
+          </p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="none" rtlCol="0">
+              <a:spAutoFit/>
+            </a:bodyPr>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="zh-CN" altLang="en-US" sz="2400" spc="200" dirty="0">
+                  <a:cs typeface="+mn-ea"/>
+                  <a:sym typeface="+mn-lt"/>
+                </a:rPr>
+                <a:t>策略与下一步</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>
+      </p:grpSp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="42" name="文本框 41">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{58A3AD4F-71A5-45E7-912E-2B2C173D15FF}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="1529998" y="5552539"/>
+            <a:ext cx="3083280" cy="369332"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="none" rtlCol="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="en-US" altLang="zh-CN" dirty="0">
+                <a:solidFill>
+                  <a:schemeClr val="bg1">
+                    <a:lumMod val="65000"/>
+                  </a:schemeClr>
+                </a:solidFill>
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:rPr>
+              <a:t>Strategy &amp; Next Steps</a:t>
+            </a:r>
+            <a:endParaRPr lang="zh-CN" altLang="en-US" dirty="0">
+              <a:solidFill>
+                <a:schemeClr val="bg1">
+                  <a:lumMod val="65000"/>
+                </a:schemeClr>
+              </a:solidFill>
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="43" name="文本框 42">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{A7702D3A-B4F0-420E-8727-C61EB092E301}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="8696940" y="1138235"/>
+            <a:ext cx="2826415" cy="646331"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="none" rtlCol="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="en-US" altLang="zh-CN" sz="3600" spc="100" dirty="0">
+                <a:solidFill>
+                  <a:schemeClr val="bg1">
+                    <a:alpha val="24000"/>
+                  </a:schemeClr>
+                </a:solidFill>
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:rPr>
+              <a:t>CONTENTS</a:t>
+            </a:r>
+            <a:endParaRPr lang="zh-CN" altLang="en-US" sz="3600" spc="100" dirty="0">
+              <a:solidFill>
+                <a:schemeClr val="bg1">
+                  <a:alpha val="24000"/>
+                </a:schemeClr>
+              </a:solidFill>
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="44" name="文本框 43">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" xmlns="" id="{7109A112-0EF0-4B58-86E9-34E4F844CB8F}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="10066405" y="1107458"/>
+            <a:ext cx="1236236" cy="707886"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="none" rtlCol="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="zh-CN" altLang="en-US" sz="4000" b="1" spc="100" dirty="0">
+                <a:solidFill>
+                  <a:schemeClr val="bg1"/>
+                </a:solidFill>
+                <a:cs typeface="+mn-ea"/>
+                <a:sym typeface="+mn-lt"/>
+              </a:rPr>
+              <a:t>目录</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:pic>
+        <p:nvPicPr>
+          <p:cNvPr id="45" name="图片 44"/>
+          <p:cNvPicPr>
+            <a:picLocks noChangeAspect="1"/>
+          </p:cNvPicPr>
+          <p:nvPr/>
+        </p:nvPicPr>
+        <p:blipFill>
+          <a:blip r:embed="rId4" cstate="print">
+            <a:extLst>
+              <a:ext uri="{28A0092B-C50C-407E-A947-70E740481C1C}">
+                <a14:useLocalDpi xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" val="0"/>
+              </a:ext>
+            </a:extLst>
+          </a:blip>
+          <a:stretch>
+            <a:fillRect/>
+          </a:stretch>
+        </p:blipFill>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="574791" y="385554"/>
+            <a:ext cx="1910413" cy="538564"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+        </p:spPr>
+      </p:pic>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="46" name="îslîḋê">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns="" xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{DCE20565-2A46-44FE-BA7F-54A048ABDDDC}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr bwMode="auto">
+          <a:xfrm>
+            <a:off x="4762" y="6200012"/>
+            <a:ext cx="12187237" cy="649957"/>
+          </a:xfrm>
+          <a:custGeom>
+            <a:avLst/>
+            <a:gdLst>
+              <a:gd name="T0" fmla="*/ 0 w 3200"/>
+              <a:gd name="T1" fmla="*/ 129 h 391"/>
+              <a:gd name="T2" fmla="*/ 3200 w 3200"/>
+              <a:gd name="T3" fmla="*/ 0 h 391"/>
+              <a:gd name="T4" fmla="*/ 3200 w 3200"/>
+              <a:gd name="T5" fmla="*/ 268 h 391"/>
+              <a:gd name="T6" fmla="*/ 0 w 3200"/>
+              <a:gd name="T7" fmla="*/ 264 h 391"/>
+              <a:gd name="T8" fmla="*/ 0 w 3200"/>
+              <a:gd name="T9" fmla="*/ 129 h 391"/>
+            </a:gdLst>
+            <a:ahLst/>
+            <a:cxnLst>
+              <a:cxn ang="0">
+                <a:pos x="T0" y="T1"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T2" y="T3"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T4" y="T5"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T6" y="T7"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T8" y="T9"/>
+              </a:cxn>
+            </a:cxnLst>
+            <a:rect l="0" t="0" r="r" b="b"/>
+            <a:pathLst>
+              <a:path w="3200" h="391">
+                <a:moveTo>
+                  <a:pt x="0" y="129"/>
+                </a:moveTo>
+                <a:cubicBezTo>
+                  <a:pt x="217" y="129"/>
+                  <a:pt x="2396" y="272"/>
+                  <a:pt x="3200" y="0"/>
+                </a:cubicBezTo>
+                <a:cubicBezTo>
+                  <a:pt x="3200" y="391"/>
+                  <a:pt x="3200" y="268"/>
+                  <a:pt x="3200" y="268"/>
+                </a:cubicBezTo>
+                <a:cubicBezTo>
+                  <a:pt x="0" y="264"/>
+                  <a:pt x="0" y="264"/>
+                  <a:pt x="0" y="264"/>
+                </a:cubicBezTo>
+                <a:lnTo>
+                  <a:pt x="0" y="129"/>
+                </a:lnTo>
+                <a:close/>
+              </a:path>
+            </a:pathLst>
+          </a:custGeom>
+          <a:solidFill>
+            <a:srgbClr val="89CE56"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" anchor="t" anchorCtr="0" compatLnSpc="1">
+            <a:prstTxWarp prst="textNoShape">
+              <a:avLst/>
+            </a:prstTxWarp>
+            <a:normAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:endParaRPr lang="ru-RU">
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="47" name="iṥliḍè">
+            <a:extLst>
+              <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+                <a16:creationId xmlns="" xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{E56648C9-91F5-4477-8772-C42F98C9A5C6}"/>
+              </a:ext>
+            </a:extLst>
+          </p:cNvPr>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr bwMode="auto">
+          <a:xfrm>
+            <a:off x="4762" y="6120260"/>
+            <a:ext cx="12187237" cy="743156"/>
+          </a:xfrm>
+          <a:custGeom>
+            <a:avLst/>
+            <a:gdLst>
+              <a:gd name="T0" fmla="*/ 3200 w 3200"/>
+              <a:gd name="T1" fmla="*/ 331 h 465"/>
+              <a:gd name="T2" fmla="*/ 0 w 3200"/>
+              <a:gd name="T3" fmla="*/ 0 h 465"/>
+              <a:gd name="T4" fmla="*/ 0 w 3200"/>
+              <a:gd name="T5" fmla="*/ 465 h 465"/>
+              <a:gd name="T6" fmla="*/ 3200 w 3200"/>
+              <a:gd name="T7" fmla="*/ 465 h 465"/>
+              <a:gd name="T8" fmla="*/ 3200 w 3200"/>
+              <a:gd name="T9" fmla="*/ 331 h 465"/>
+            </a:gdLst>
+            <a:ahLst/>
+            <a:cxnLst>
+              <a:cxn ang="0">
+                <a:pos x="T0" y="T1"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T2" y="T3"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T4" y="T5"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T6" y="T7"/>
+              </a:cxn>
+              <a:cxn ang="0">
+                <a:pos x="T8" y="T9"/>
+              </a:cxn>
+            </a:cxnLst>
+            <a:rect l="0" t="0" r="r" b="b"/>
+            <a:pathLst>
+              <a:path w="3200" h="465">
+                <a:moveTo>
+                  <a:pt x="3200" y="331"/>
+                </a:moveTo>
+                <a:cubicBezTo>
+                  <a:pt x="2983" y="331"/>
+                  <a:pt x="804" y="273"/>
+                  <a:pt x="0" y="0"/>
+                </a:cubicBezTo>
+                <a:cubicBezTo>
+                  <a:pt x="0" y="392"/>
+                  <a:pt x="0" y="465"/>
+                  <a:pt x="0" y="465"/>
+                </a:cubicBezTo>
+                <a:cubicBezTo>
+                  <a:pt x="3200" y="465"/>
+                  <a:pt x="3200" y="465"/>
+                  <a:pt x="3200" y="465"/>
+                </a:cubicBezTo>
+                <a:lnTo>
+                  <a:pt x="3200" y="331"/>
+                </a:lnTo>
+                <a:close/>
+              </a:path>
+            </a:pathLst>
+          </a:custGeom>
+          <a:solidFill>
+            <a:srgbClr val="1E437A"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" anchor="t" anchorCtr="0" compatLnSpc="1">
+            <a:prstTxWarp prst="textNoShape">
+              <a:avLst/>
+            </a:prstTxWarp>
+            <a:normAutofit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:endParaRPr lang="ru-RU">
+              <a:cs typeface="+mn-ea"/>
+              <a:sym typeface="+mn-lt"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+    <p:extLst>
+      <p:ext uri="{BB962C8B-B14F-4D97-AF65-F5344CB8AC3E}">
+        <p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="3866697828"/>
+      </p:ext>
+    </p:extLst>
+  </p:cSld>
+  <p:clrMapOvr>
+    <a:masterClrMapping/>
+  </p:clrMapOvr>
+  <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main">
+    <mc:Choice Requires="p14">
+      <p:transition spd="slow" p14:dur="2000"/>
+    </mc:Choice>
+    <mc:Fallback xmlns="">
+      <p:transition spd="slow"/>
+    </mc:Fallback>
+  </mc:AlternateContent>
+  <p:timing>
+    <p:tnLst>
+      <p:par>
+        <p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"/>
+      </p:par>
+    </p:tnLst>
+  </p:timing>
+</p:sld>

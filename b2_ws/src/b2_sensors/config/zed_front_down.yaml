@@ -9,6 +9,13 @@ general:
   camera_name: 'zed_front_down'
   # REPLACE: find with ZED_Explorer or `lsusb -d 2b03:`
   serial_number: 0
+  # Temporary low-bandwidth profile for the USB2-limited front camera path.
+  grab_resolution: 'VGA'
+  grab_frame_rate: 15
+  pub_frame_rate: 5.0
+
+# Dynamic parameter, read at the zed_node namespace root.
+point_cloud_freq: 2.0
 
 depth:
   # Front-down camera: shorter range, near-ground detail
@@ -16,12 +23,5 @@ depth:
   max_depth: 5.0
 
 pos_tracking:
-  initial_base_pose:
-    position:
-      x: 0.0   # REPLACE: forward offset from base_link
-      y: 0.0   # REPLACE: lateral offset from base_link
-      z: 0.0   # REPLACE: height from ground
-    orientation:
-      roll: 0.0    # REPLACE
-      pitch: 0.0   # REPLACE: downward tilt angle
-      yaw: 0.0     # REPLACE: yaw offset
+  # REPLACE after external calibration: [x, y, z, roll, pitch, yaw]
+  initial_base_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
