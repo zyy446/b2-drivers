@@ -1,30 +1,21 @@
-# Build artifacts
+# ROS / catkin
 build/
 devel/
-logs/
+install/
+log/
+*.bag
+*.bag.active
 
-# IDE / Editor
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-
-# ROS
-*.pyc
-__pycache__/
-
-# Third-party driver source (version tracked in b2_ws/src/third_party/README.md)
-b2_ws/src/third_party/livox_ros_driver2/
-b2_ws/src/third_party/rslidar_sdk/
-b2_ws/src/third_party/zed-ros-wrapper/
-
-# Large binary files
-*.zip
-*.bag
-*.pcap
-*.docx
-
-# OS files
 .DS_Store
 Thumbs.db
+
+# Local outputs and presentations
+outputs/
+*.pptx

@@ -1,44 +1,104 @@
-# 宇树 B2 二次开发项目工作入口
+# b2-drivers
 
-这个文件夹用于在不同设备、不同 agent、不同工作会话之间交接宇树 B2 二次开发项目的规则、进度和实施计划。
+ROS1 sensor bringup for the Unitree B2 quadruped robot: Livox MID360 and
+RoboSense Airy LiDARs, ZED stereo cameras, and the topic/frame documentation
+needed to reproduce the setup on the B2 industrial PC.
 
-新设备或新会话开始时，按以下顺序阅读：
+[中文说明](#中文说明)
 
-1. `AGENTS.md`：本项目工作规则和进度更新要求。
-2. `docs/project/PROJECT_STATUS.md`：当前项目状态、已确认事实、下一步。
-3. `docs/project/PROJECT_OVERVIEW.md`：项目总览、参考工程阅读结论、架构方向。
-4. `docs/project/progress_log.md`：按时间记录的推进日志。
-5. `docs/superpowers/plans/2026-06-03-b2-ws-engineering-roadmap.md`：当前 `b2_ws` 工程化路线图，后续优先按此推进。
-6. `docs/superpowers/plans/2026-05-18-b2-ros1-driver-plan.md`：早期完整实施计划，保留作历史基线，按最新路线图选择性参考。
+## Why this exists
 
-项目级 Markdown 文档统一集中在 `docs/project/`。根目录只保留 `README.md` 和 `AGENTS.md` 作为入口与协作规则，避免根目录继续堆积状态文件。
+Bringing up third-party sensors on a Unitree B2 is mostly undocumented:
+which driver versions compile under ROS1 Noetic, how the LiDAR network routes
+survive a reboot, which ZED serial maps to which physical mount, and what
+topics/frames actually come out. This repository records a working,
+field-verified configuration so other B2 owners do not have to rediscover it.
 
-## 当前项目方向
+## Status
 
-目标是在宇树 B2 四足机器人上做 ROS1 Noetic 二次开发。当前优先做上层传感器驱动和数据链路验证，不先做 B2 本体 SDK 或运动控制。
+| Sensor | Driver | Verified |
+| --- | --- | --- |
+| Livox MID360 | Official `livox_ros_driver2` (ROS1) | Point cloud + IMU |
+| RoboSense Airy | Official `rslidar_sdk` | Point cloud |
+| ZED stereo cameras | ZED ROS wrapper | Per-camera serial/role/topic checks in progress |
 
-当前已完成雷达数据链路验证，正在继续做 ZED 单相机角色和话题验证。后续工程结构先按 `2026-06-03-b2-ws-engineering-roadmap.md` 推进，不一次性重构已有可运行入口。
+Out of scope for now: Unitree SDK2 motion control, `/cmd_vel`, SLAM,
+navigation, and precise extrinsic calibration. Sensor bringup first, on
+purpose — no leg motion is commanded by anything in this repo.
 
-当前传感器阶段：
+## Layout
 
-1. MID360 官方驱动已跑通，点云和 IMU 已验证。
-2. RoboSense Airy 官方驱动已跑通，点云已验证。
-3. ZED 继续逐台确认序列号、物理角色、话题、频率和可视化。
-4. 雷达路由仍需持久化或脚本化，避免 B2 NUC 重启后失效。
-5. 后续再做 TF、外参、SLAM、导航、Unitree SDK2 和运动控制。
+```text
+b2_ws/
+  src/
+    b2_sensors/            # launch files, configs, sensor topic docs
+    third_party/
+      livox_ros_driver2/   # upstream Livox driver
+      rslidar_sdk/         # upstream RoboSense driver
+docs/project/              # project status, overview, progress log
+```
 
-当前不做：
+## Quick start
 
-- 不运行 B2 SDK 运动示例。
-- 不发布 `/cmd_vel`。
-- 不让 B2 腿足运动。
-- 不做 SLAM、导航、外参精标定。
+On the B2 industrial PC (ROS1 Noetic):
 
-## 当前最重要的下一步
+```bash
+cd ~/b2_ws
+catkin_make
+source devel/setup.bash
+```
 
-在真实 B2 工控机上：
+Build the Livox driver with its official ROS1 script first:
 
-1. 按已确认的后置摄像头序列号 `32046726` 跑 `zed_rear_test.launch`。
-2. 逐台确认真正的 `zed_front_up` 和 `zed_front_down` 序列号。
-3. 每确认一台 ZED，就更新对应 `zed_*.yaml`、`zed_*.launch` 和 `b2_sensors/docs/sensor_topics.md`。
-4. 如果雷达路由在重启后丢失，先按路线图 Stage 2 做 `b2_tools` 路由检查/应用脚本。
+```bash
+cd ~/b2_ws/src/third_party/livox_ros_driver2
+source /opt/ros/noetic/setup.bash
+./build.sh ROS1
+```
+
+Bring up one sensor at a time:
+
+```bash
+roslaunch b2_sensors mid360_test.launch
+roslaunch b2_sensors airy_test.launch
+# combined radar test
+roslaunch b2_sensors radar_bringup_test.launch enable_mid360:=true enable_airy:=false
+```
+
+Record every successful test in `src/b2_sensors/docs/sensor_topics.md` —
+topic name, frame, rate, and the exact launch used.
+
+## Known issues
+
+- LiDAR network routes on the B2 NUC can be lost after reboot; a
+  check/apply script (`b2_tools`) is planned.
+- ZED cameras still need per-unit serial-to-mount confirmation before TF
+  and extrinsics work starts.
+
+## Roadmap
+
+1. Finish ZED serial/role/topic verification for all mounts.
+2. Persist LiDAR routing across reboots.
+3. TF tree and extrinsic calibration.
+4. SLAM and navigation on top of the verified sensor layer.
+
+## Contributing
+
+Issues and pull requests are welcome, especially from other B2 owners:
+driver version notes, topic/frame dumps from your setup, and reboot-routing
+fixes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party drivers under
+`b2_ws/src/third_party/` keep their upstream licenses.
+
+---
+
+## 中文说明
+
+宇树 B2 四足机器人的 ROS1 传感器驱动与数据链路验证仓库：Livox MID360、
+RoboSense Airy 双雷达已跑通（点云/IMU 已验证），ZED 相机逐台确认序列号、
+物理角色与话题中。当前只做上层传感器，不做本体运动控制、不发 `/cmd_vel`。
+
+快速开始见上方 Quick start；项目状态与推进日志在 `docs/project/`。
